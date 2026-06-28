@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Приглашение на свадьбу - Александр и Наталья</title>
+    <meta
+      name="description"
+      content="Свадебное приглашение Александра и Натальи, 12 сентября 2026"
+    >
+    <link rel="preload" href="assets/family/alexander-cropped.webp" as="image">
+    <link rel="preload" href="assets/family/natalia-cropped.webp" as="image">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23fffaf2'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-size='24' fill='%234c4c43' font-family='Arial'%3EA%26H%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="styles.css?v=guest-scroll-top-v3">
+  </head>
+  <body>
+    <header class="site-header" data-header>
+      <a class="brand" href="#top" aria-label="Александр и Наталья">
+        <span>A</span>
+        <span class="brand-mark">&amp;</span>
+        <span>H</span>
+      </a>
+      <nav class="main-nav" aria-label="Навигация">
+        <a href="#invite">Приглашение</a>
+        <a href="#info">Информация</a>
+        <a href="#schedule">Расписание</a>
+        <a href="#rsvp">Подтверждение</a>
+        <a href="#place">Место</a>
+      </nav>
+      <a class="dress-tab" href="#dress-dialog" data-dress-open aria-haspopup="dialog" aria-controls="dress-dialog">
+        Дресс код
+      </a>
+      <button class="icon-button nav-toggle" type="button" aria-label="Открыть меню" data-nav-toggle>
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <a class="header-heart" href="#rsvp" aria-label="Подтвердить присутствие">♡</a>
+    </header>
+
+    <div class="guest-gate" data-guest-gate aria-hidden="true">
+      <div class="guest-gate__backdrop" aria-hidden="true"></div>
+      <section class="guest-gate__panel" role="dialog" aria-modal="true" aria-labelledby="guest-gate-title" tabindex="-1">
+        <p class="section-kicker">Добро пожаловать</p>
+        <h2 id="guest-gate-title">Как к вам обращаться?</h2>
+        <p>Пожалуйста, заполните имя и фамилию, чтобы открыть приглашение.</p>
+        <form class="guest-gate__form" data-guest-form>
+          <div class="guest-gate__fields">
+            <label>
+              Имя
+              <input
+                type="text"
+                name="guestFirstName"
+                autocomplete="given-name"
+                placeholder="Иван"
+                required
+                data-guest-first-name
+              >
+            </label>
+            <label>
+              Фамилия
+              <input
+                type="text"
+                name="guestLastName"
+                autocomplete="family-name"
+                placeholder="Иванов"
+                required
+                data-guest-last-name
+              >
+            </label>
+          </div>
+          <button class="button primary full" type="submit">Открыть приглашение</button>
+          <p class="guest-gate__status" role="status" data-guest-status></p>
+        </form>
+      </section>
+    </div>
+
+    <main id="top">
+      <section class="hero cover-hero" aria-labelledby="hero-title">
+        <div class="cover-panel">
+          <p class="eyebrow">Приглашаем на свадьбу</p>
+          <h1 id="hero-title">Александр и Наталья</h1>
+          <p class="hero-date">12 сентября 2026</p>
+
+          <div class="cover-photos" aria-label="Фотографии Александра и Натальи">
+            <figure class="cover-photo cover-photo-alexander">
+              <span class="cover-photo__frame">
+                <img src="assets/family/alexander-cropped.webp" alt="Александр в детстве">
+              </span>
+              <figcaption>Александр</figcaption>
+            </figure>
+            <p class="cover-and">и</p>
+            <figure class="cover-photo cover-photo-natalia">
+              <span class="cover-photo__frame">
+                <img src="assets/family/natalia-cropped.webp" alt="Наталья в детстве">
+              </span>
+              <figcaption>Наталья</figcaption>
+            </figure>
+          </div>
+
+          <div class="hero-actions">
+            <a class="button primary" href="#rsvp">
+              <span aria-hidden="true">♡</span>
+              <span>Подтвердить</span>
+            </a>
+            <button class="button ghost" type="button" data-calendar>
+              <span class="calendar-icon" aria-hidden="true"></span>
+              <span>В календарь</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <div class="content-shell">
+        <section class="story-band" id="invite" aria-label="Информация о свадьбе">
+          <div class="section-inner story-layout">
+            <div class="story-content">
+              <div class="story-card invite-card">
+                <h2 id="invite-title"><span>Дорогой</span><span data-guest-name>Гость!</span></h2>
+                <div class="mini-ornament" aria-hidden="true">♡</div>
+                <p>
+                  Мы рады сообщить Вам, что состоится самое главное торжество в нашей жизни -
+                  день нашей свадьбы!
+                </p>
+                <p>
+                  Приглашаем Вас разделить с нами радость этого незабываемого дня.
+                </p>
+              </div>
+
+              <article class="story-card info-card guest-notes" id="info">
+                <h2>Пожелания гостям</h2>
+                <div class="guest-note">
+                  <span class="info-icon gift-icon" aria-hidden="true"></span>
+                  <div>
+                    <h3>Небольшая просьба</h3>
+                    <p>
+                      Ваше присутствие в день нашей свадьбы - самый значимый подарок для нас!
+                    </p>
+                    <p>
+                      Мы понимаем, что дарить цветы на свадьбу - это традиция, но мы не сможем
+                      насладиться их красотой в полной мере...
+                    </p>
+                    <p>P.s. цветы не дарите :)</p>
+                  </div>
+                </div>
+                <div class="guest-note">
+                  <span class="info-icon note-icon" aria-hidden="true"></span>
+                  <div>
+                    <h3>Важная деталь</h3>
+                    <p>
+                      Пожалуйста, захватите с собой по 100 рублей наличными - они пригодятся
+                      для одного из моментов вечера.
+                    </p>
+                  </div>
+                </div>
+              </article>
+
+            </div>
+          </div>
+        </section>
+
+        <section class="schedule-band" id="schedule" aria-labelledby="schedule-title">
+          <div class="section-inner">
+            <section class="story-card schedule-panel" aria-labelledby="schedule-title">
+              <h2 id="schedule-title">Свадебное расписание</h2>
+
+              <div class="day-timeline">
+                <article class="day-item guests">
+                  <time datetime="2026-09-12T16:00">16:00</time>
+                  <span class="day-dot" aria-hidden="true"></span>
+                  <span class="day-icon" aria-hidden="true"></span>
+                  <div>
+                    <h3>Сбор гостей</h3>
+                    <p>2-й Тверской-Ямской переулок, 10, 12 этаж</p>
+                    <p>Ресторан "Доктор на крыше"</p>
+                  </div>
+                </article>
+
+                <article class="day-item rings">
+                  <time datetime="2026-09-12T16:30">16:30</time>
+                  <span class="day-dot" aria-hidden="true"></span>
+                  <span class="day-icon" aria-hidden="true"></span>
+                  <div>
+                    <h3>Торжественная церемония</h3>
+                    <p>Регистрация брака в атмосфере лёгкости и любви</p>
+                  </div>
+                </article>
+
+                <article class="day-item sparkles">
+                  <time datetime="2026-09-12T23:00">23:00</time>
+                  <span class="day-dot" aria-hidden="true"></span>
+                  <span class="day-icon" aria-hidden="true"></span>
+                  <div>
+                    <h3>Завершение вечера</h3>
+                    <p>Финальный тост за нас и тёплые объятия на прощание</p>
+                  </div>
+                </article>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="rsvp-band" id="rsvp" aria-labelledby="rsvp-title">
+          <div class="section-inner rsvp-card">
+            <p class="section-kicker">Подтвердить</p>
+            <h2 id="rsvp-title">Пожалуйста, ответьте на вопросы, которые для вас подготовили Александр и Наталья:</h2>
+            <div class="mini-ornament" aria-hidden="true">♡</div>
+
+            <form class="rsvp-form" data-rsvp-form>
+              <fieldset class="presence-field">
+                <legend>Присутствие</legend>
+                <label class="choice">
+                  <input type="radio" name="presence" value="Буду" required>
+                  <span>Буду</span>
+                </label>
+                <label class="choice runaway-choice" data-runaway-choice>
+                  <input type="radio" name="presence" value="Не смогу">
+                  <span>Не смогу</span>
+                </label>
+              </fieldset>
+
+              <fieldset class="drink-field">
+                <legend>Какой алкоголь вы предпочитаете?</legend>
+                <label class="choice">
+                  <input type="checkbox" name="drink" value="Красное вино">
+                  <span>Красное вино</span>
+                </label>
+                <label class="choice">
+                  <input type="checkbox" name="drink" value="Белое вино">
+                  <span>Белое вино</span>
+                </label>
+                <label class="choice">
+                  <input type="checkbox" name="drink" value="Шампанское">
+                  <span>Шампанское</span>
+                </label>
+                <label class="choice">
+                  <input type="checkbox" name="drink" value="Виски/коньяк">
+                  <span>Виски/коньяк</span>
+                </label>
+                <label class="choice">
+                  <input type="checkbox" name="drink" value="Водка">
+                  <span>Водка</span>
+                </label>
+                <label class="choice">
+                  <input type="checkbox" name="drink" value="Не буду пить алкоголь">
+                  <span>Не буду пить алкоголь</span>
+                </label>
+              </fieldset>
+
+              <div class="submit-row">
+                <button class="button primary full" type="submit">
+                  <span aria-hidden="true">♡</span>
+                  <span>Отправить ответ</span>
+                </button>
+              </div>
+
+              <p class="form-status" role="status" data-form-status></p>
+            </form>
+          </div>
+        </section>
+
+        <section class="place-band" id="place" aria-labelledby="place-title">
+          <div class="section-inner">
+            <article class="place-card">
+              <div class="place-copy">
+                <p class="section-kicker">Место</p>
+                <h2 id="place-title">Ресторан "Доктор на крыше"</h2>
+                <p>2-й Тверской-Ямской переулок, 10, 12 этаж</p>
+                <div class="place-actions">
+                  <button
+                    class="button ghost place-copy-button"
+                    type="button"
+                    data-copy-coords
+                    data-coordinates="55.773454, 37.594339"
+                  >
+                    Скопировать координаты
+                  </button>
+                  <a
+                    class="button primary"
+                    href="https://yandex.ru/maps/?mode=routes&amp;rtext=~55.773454%2C37.594339&amp;rtt=auto&amp;ruri=~ymapsbm1%3A%2F%2Forg%3Foid%3D1081999210"
+                    target="_blank"
+                    rel="noopener"
+                  >
+                    Открыть маршрут
+                  </a>
+                </div>
+                <p class="place-status" role="status" data-copy-status></p>
+              </div>
+
+              <div class="place-map" aria-label="Мини-карта места проведения">
+                <iframe
+                  title="Карта до ресторана Доктор на крыше"
+                  src="https://yandex.ru/map-widget/v1/?ll=37.594339%2C55.773454&amp;mode=whatshere&amp;whatshere%5Bpoint%5D=37.594339%2C55.773454&amp;whatshere%5Bzoom%5D=17&amp;z=16"
+                  loading="lazy"
+                ></iframe>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <div class="dress-dialog" id="dress-dialog" data-dress-dialog>
+      <a class="dress-dialog__backdrop" href="#top" aria-label="Закрыть дресс-код" data-dress-close></a>
+      <section class="dress-dialog__panel" role="dialog" aria-modal="true" aria-labelledby="dress-dialog-title" tabindex="-1">
+        <a class="dress-dialog__close" href="#top" aria-label="Закрыть" data-dress-close>×</a>
+        <div class="dress-dialog__copy">
+          <h2 id="dress-dialog-title">Строго дресс-кода нет</h2>
+        </div>
+        <figure class="dress-dialog__photo">
+          <span class="dress-dialog__frame">
+            <img src="assets/family/alexander-grass-clean.jpg" alt="Фото для блока дресс-кода">
+          </span>
+        </figure>
+      </section>
+    </div>
+
+    <div class="absence-dialog" data-absence-dialog aria-hidden="true">
+      <button class="absence-dialog__backdrop" type="button" aria-label="Закрыть предупреждение" data-absence-close></button>
+      <section class="absence-dialog__panel" role="dialog" aria-modal="true" aria-labelledby="absence-dialog-title" tabindex="-1">
+        <button class="absence-dialog__close" type="button" aria-label="Закрыть" data-absence-close>×</button>
+        <figure class="absence-dialog__photo">
+          <img
+            src="assets/family/sea-of-sorrow.jpg"
+            alt="Наташа грустит под дождем у моря"
+            data-absence-image
+          >
+        </figure>
+        <div class="absence-dialog__copy">
+          <p class="section-kicker" data-absence-kicker>Море печали</p>
+          <h2 id="absence-dialog-title" data-absence-title>Вы хорошо подумали?</h2>
+          <p data-absence-message>Мне очень грустно и я верю, что это случайный промах.</p>
+          <button class="button primary" type="button" data-absence-close>Подумаю еще</button>
+        </div>
+      </section>
+    </div>
+
+    <footer class="site-footer">
+      <p><span aria-hidden="true">♡</span> Александр и Наталья</p>
+    </footer>
+
+    <script src="script.js?v=guest-scroll-top-v3"></script>
+  </body>
+</html>
