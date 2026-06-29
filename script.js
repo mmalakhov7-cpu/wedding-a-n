@@ -27,6 +27,8 @@ const revealTargets = document.querySelectorAll(
   ".story-card, .rsvp-card, .schedule-panel, .place-card, .site-footer"
 );
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const rsvpEndpoint =
+  "https://script.google.com/macros/s/AKfycbwXwHa8YU8WPpmUskrSheLXoSJnDwt9i3YLge7x3WedA2DaDMub75wFq3p9hHD4ch5YLg/exec";
 const guestStorageKey = "wedding-guest-v2";
 const legacyGuestStorageKeys = ["wedding-guest"];
 let runawayMoveStep = 0;
@@ -298,6 +300,17 @@ async function copyText(text) {
   fallbackCopyText(text);
 }
 
+async function submitRsvpResponse(response) {
+  await fetch(rsvpEndpoint, {
+    method: "POST",
+    mode: "no-cors",
+    headers: {
+      "Content-Type": "text/plain;charset=utf-8",
+    },
+    body: JSON.stringify(response),
+  });
+}
+
 function setupScrollReveal() {
   revealTargets.forEach((element, index) => {
     element.classList.add("scroll-reveal");
@@ -487,9 +500,11 @@ syncDressDialogFromHash();
 window.setTimeout(syncDressDialogFromHash, 0);
 window.setTimeout(syncDressDialogFromHash, 120);
 
-document.querySelector("[data-rsvp-form]")?.addEventListener("submit", (event) => {
+document.querySelector("[data-rsvp-form]")?.addEventListener("submit", async (event) => {
   event.preventDefault();
   const form = event.currentTarget;
+  const submitButton = form.querySelector('button[type="submit"]');
+  const formStatus = form.querySelector("[data-form-status]");
   const guest = readGuest();
 
   if (!guest?.fullName) {
@@ -507,10 +522,25 @@ document.querySelector("[data-rsvp-form]")?.addEventListener("submit", (event) =
     presence: formData.get("presence"),
     drinks,
     savedAt: new Date().toISOString(),
+    source: "github-pages",
+    userAgent: navigator.userAgent,
   };
 
   localStorage.setItem("wedding-rsvp", JSON.stringify(response));
-  form.querySelector("[data-form-status]").textContent = "Спасибо! Ответ сохранён в этом браузере.";
-  form.reset();
-  resetRunawayChoice();
+
+  if (submitButton) submitButton.disabled = true;
+  if (formStatus) formStatus.textContent = "Отправляем ответ...";
+
+  try {
+    await submitRsvpResponse(response);
+    if (formStatus) formStatus.textContent = "Спасибо! Ответ отправлен организаторам.";
+    form.reset();
+    resetRunawayChoice();
+  } catch {
+    if (formStatus) {
+      formStatus.textContent = "Не получилось отправить. Ответ сохранён в этом браузере, попробуйте ещё раз.";
+    }
+  } finally {
+    if (submitButton) submitButton.disabled = false;
+  }
 });
