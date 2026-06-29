@@ -11,7 +11,7 @@
     <link rel="preload" href="assets/family/alexander-cropped.webp" as="image">
     <link rel="preload" href="assets/family/natalia-cropped.webp" as="image">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23fffaf2'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-size='24' fill='%234c4c43' font-family='Arial'%3EA%26H%3C/text%3E%3C/svg%3E">
-    <link rel="stylesheet" href="styles.css?v=guest-scroll-top-v3">
+    <link rel="stylesheet" href="styles.css?v=rsvp-final-v1">
   </head>
   <body>
     <header class="site-header" data-header>
@@ -44,6 +44,10 @@
         <p class="section-kicker">Добро пожаловать</p>
         <h2 id="guest-gate-title">Как к вам обращаться?</h2>
         <p>Пожалуйста, заполните имя и фамилию, чтобы открыть приглашение.</p>
+        <div class="guest-gate__deadline">
+          <span>Важно</span>
+          <p>Пожалуйста, подтвердите присутствие до 17.08.2026 - так нам будет проще всё красиво подготовить.</p>
+        </div>
         <form class="guest-gate__form" data-guest-form>
           <div class="guest-gate__fields">
             <label>
@@ -234,8 +238,12 @@
                   <span>Шампанское</span>
                 </label>
                 <label class="choice">
-                  <input type="checkbox" name="drink" value="Виски/коньяк">
-                  <span>Виски/коньяк</span>
+                  <input type="checkbox" name="drink" value="Виски">
+                  <span>Виски</span>
+                </label>
+                <label class="choice">
+                  <input type="checkbox" name="drink" value="Коньяк">
+                  <span>Коньяк</span>
                 </label>
                 <label class="choice">
                   <input type="checkbox" name="drink" value="Водка">
@@ -335,10 +343,30 @@
       </section>
     </div>
 
+    <div class="submit-dialog" data-submit-dialog aria-hidden="true">
+      <div class="submit-dialog__backdrop" aria-hidden="true"></div>
+      <section class="submit-dialog__panel" role="status" aria-live="polite">
+        <div class="submit-dialog__visual" aria-hidden="true">
+          <span class="submit-sun"></span>
+          <span class="submit-spark submit-spark-a"></span>
+          <span class="submit-spark submit-spark-b"></span>
+          <span class="submit-spark submit-spark-c"></span>
+          <span class="submit-cloud"></span>
+          <span class="submit-raindrop submit-rain-a"></span>
+          <span class="submit-raindrop submit-rain-b"></span>
+          <span class="submit-raindrop submit-rain-c"></span>
+          <span class="submit-raindrop submit-rain-d"></span>
+        </div>
+        <p class="section-kicker" data-submit-kicker>Отправляем</p>
+        <h2 data-submit-title>Сохраняем ваш ответ</h2>
+        <p data-submit-message>Минуточку, передаем ответ организаторам.</p>
+      </section>
+    </div>
+
     <footer class="site-footer">
       <p><span aria-hidden="true">♡</span> Александр и Наталья</p>
     </footer>
 
-    <script src="script.js?v=google-rsvp-v6"></script>
+    <script src="script.js?v=rsvp-final-v1"></script>
   </body>
 </html>

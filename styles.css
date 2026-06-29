@@ -526,6 +526,12 @@ a {
   box-shadow: 0 16px 38px rgba(73, 57, 38, 0.1);
 }
 
+.button:disabled {
+  cursor: wait;
+  opacity: 0.72;
+  transform: none;
+}
+
 .guest-gate {
   position: fixed;
   inset: 0;
@@ -591,6 +597,37 @@ a {
   font-size: 0.9rem;
   font-weight: 650;
   line-height: 1.45;
+}
+
+.guest-gate__deadline {
+  display: grid;
+  gap: 6px;
+  width: min(360px, 100%);
+  margin: 2px auto 0;
+  padding: 14px 16px;
+  color: var(--sage-dark);
+  background: rgba(83, 100, 77, 0.08);
+  border: 1px solid rgba(83, 100, 77, 0.14);
+  border-radius: 22px;
+  box-shadow: inset 0 0 0 1px rgba(255, 252, 246, 0.62);
+}
+
+.guest-gate__deadline span {
+  color: var(--sage-dark);
+  font-size: 0.62rem;
+  font-weight: 850;
+  letter-spacing: 0.11em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.guest-gate__deadline p {
+  width: 100% !important;
+  margin: 0 !important;
+  color: var(--ink) !important;
+  font-size: 0.82rem !important;
+  font-weight: 700 !important;
+  line-height: 1.38 !important;
 }
 
 .guest-gate__form {
@@ -1660,6 +1697,363 @@ body.absence-dialog-open {
   overflow: hidden;
 }
 
+.submit-dialog {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.24s ease, visibility 0.24s ease;
+  pointer-events: none;
+}
+
+.submit-dialog.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.submit-dialog__backdrop {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 36%, rgba(255, 252, 246, 0.34), transparent 28rem),
+    rgba(43, 45, 38, 0.38);
+  backdrop-filter: blur(12px) saturate(1.08);
+}
+
+.submit-dialog__panel {
+  --submit-accent: var(--gold);
+  --submit-glow: rgba(217, 166, 93, 0.2);
+  position: relative;
+  display: grid;
+  justify-items: center;
+  width: min(430px, 100%);
+  min-height: 440px;
+  padding: 36px clamp(24px, 5vw, 38px) 34px;
+  overflow: hidden;
+  color: var(--ink);
+  text-align: center;
+  background:
+    radial-gradient(circle at 50% 12%, var(--submit-glow), transparent 13rem),
+    linear-gradient(145deg, rgba(255, 253, 248, 0.98), rgba(247, 239, 227, 0.96));
+  border: 1px solid rgba(217, 166, 93, 0.26);
+  border-radius: 42px;
+  box-shadow: 0 34px 96px rgba(42, 45, 36, 0.28);
+  outline: none;
+  transform: translateY(12px) scale(0.98);
+  transition: transform 0.24s ease;
+}
+
+.submit-dialog.is-open .submit-dialog__panel {
+  transform: translateY(0) scale(1);
+}
+
+.submit-dialog.is-sad .submit-dialog__panel {
+  --submit-accent: #647083;
+  --submit-glow: rgba(100, 112, 131, 0.18);
+  background:
+    radial-gradient(circle at 50% 8%, rgba(100, 112, 131, 0.2), transparent 14rem),
+    linear-gradient(145deg, rgba(255, 253, 248, 0.98), rgba(240, 237, 229, 0.96));
+}
+
+.submit-dialog__panel::before {
+  content: "";
+  position: absolute;
+  inset: 18px;
+  border: 1px solid rgba(255, 252, 246, 0.78);
+  border-radius: 34px;
+  pointer-events: none;
+}
+
+.submit-dialog__visual {
+  position: relative;
+  width: 184px;
+  height: 184px;
+  margin: 2px 0 20px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 252, 246, 0.9), transparent 52%),
+    radial-gradient(circle at 50% 50%, var(--submit-glow), transparent 68%);
+}
+
+.submit-sun,
+.submit-cloud,
+.submit-spark,
+.submit-raindrop {
+  position: absolute;
+  display: block;
+}
+
+.submit-sun {
+  left: 50%;
+  top: 50%;
+  width: 76px;
+  height: 76px;
+  background:
+    radial-gradient(circle at 34% 30%, rgba(255, 255, 255, 0.78), transparent 21px),
+    linear-gradient(135deg, #f4cf77, #d9a65d);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 14px rgba(217, 166, 93, 0.12),
+    0 0 42px rgba(217, 166, 93, 0.38);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.92);
+}
+
+.submit-sun::before {
+  content: "";
+  position: absolute;
+  inset: -26px;
+  background: repeating-conic-gradient(
+    from 0deg,
+    transparent 0deg 12deg,
+    rgba(217, 166, 93, 0.48) 12deg 16deg,
+    transparent 16deg 32deg
+  );
+  border-radius: inherit;
+  -webkit-mask: radial-gradient(circle, transparent 43%, #000 45%, #000 61%, transparent 63%);
+  mask: radial-gradient(circle, transparent 43%, #000 45%, #000 61%, transparent 63%);
+}
+
+.submit-spark {
+  width: 9px;
+  height: 9px;
+  background: var(--gold);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 5px rgba(217, 166, 93, 0.16),
+    0 0 24px rgba(217, 166, 93, 0.48);
+  opacity: 0;
+}
+
+.submit-spark-a {
+  left: 28px;
+  top: 56px;
+}
+
+.submit-spark-b {
+  right: 24px;
+  top: 72px;
+}
+
+.submit-spark-c {
+  left: 86px;
+  bottom: 18px;
+}
+
+.submit-cloud {
+  left: 50%;
+  top: 72px;
+  width: 118px;
+  height: 46px;
+  background: linear-gradient(180deg, #c8cec8, #969f99);
+  border-radius: 999px;
+  box-shadow: 0 18px 34px rgba(74, 79, 78, 0.18);
+  opacity: 0;
+  transform: translateX(-50%);
+}
+
+.submit-cloud::before,
+.submit-cloud::after {
+  content: "";
+  position: absolute;
+  bottom: 16px;
+  background: inherit;
+  border-radius: 50%;
+}
+
+.submit-cloud::before {
+  left: 22px;
+  width: 54px;
+  height: 54px;
+}
+
+.submit-cloud::after {
+  right: 18px;
+  width: 42px;
+  height: 42px;
+}
+
+.submit-raindrop {
+  top: 116px;
+  width: 4px;
+  height: 32px;
+  background: linear-gradient(180deg, rgba(101, 118, 136, 0), rgba(101, 118, 136, 0.64));
+  border-radius: 999px;
+  opacity: 0;
+}
+
+.submit-rain-a {
+  left: 54px;
+}
+
+.submit-rain-b {
+  left: 82px;
+}
+
+.submit-rain-c {
+  right: 78px;
+}
+
+.submit-rain-d {
+  right: 48px;
+}
+
+.submit-dialog.is-happy .submit-sun {
+  opacity: 1;
+  animation: submitSunPulse 1.2s ease-in-out infinite;
+}
+
+.submit-dialog.is-happy .submit-sun::before {
+  animation: submitSpin 5s linear infinite;
+}
+
+.submit-dialog.is-happy .submit-spark {
+  opacity: 1;
+  animation: submitSpark 1.45s ease-in-out infinite;
+}
+
+.submit-dialog.is-happy .submit-spark-b {
+  animation-delay: 0.18s;
+}
+
+.submit-dialog.is-happy .submit-spark-c {
+  animation-delay: 0.34s;
+}
+
+.submit-dialog.is-sad .submit-cloud {
+  opacity: 1;
+  animation: submitCloud 1.6s ease-in-out infinite;
+}
+
+.submit-dialog.is-sad .submit-raindrop {
+  opacity: 1;
+  animation: submitRain 0.86s linear infinite;
+}
+
+.submit-dialog.is-sad .submit-rain-b {
+  animation-delay: 0.18s;
+}
+
+.submit-dialog.is-sad .submit-rain-c {
+  animation-delay: 0.34s;
+}
+
+.submit-dialog.is-sad .submit-rain-d {
+  animation-delay: 0.48s;
+}
+
+.submit-dialog.is-done .submit-dialog__visual {
+  animation: submitDoneLift 0.72s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.submit-dialog__panel .section-kicker {
+  position: relative;
+  z-index: 1;
+  color: var(--submit-accent);
+}
+
+.submit-dialog__panel h2 {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(1.9rem, 5vw, 2.45rem);
+  font-weight: 750;
+  line-height: 1.05;
+}
+
+.submit-dialog__panel p:not(.section-kicker) {
+  position: relative;
+  z-index: 1;
+  width: min(310px, 100%);
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.42;
+}
+
+@keyframes submitSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes submitSunPulse {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(0.94);
+  }
+
+  50% {
+    transform: translate(-50%, -50%) scale(1.04);
+  }
+}
+
+@keyframes submitSpark {
+  0%,
+  100% {
+    transform: scale(0.72);
+    opacity: 0.42;
+  }
+
+  50% {
+    transform: scale(1.28);
+    opacity: 1;
+  }
+}
+
+@keyframes submitCloud {
+  0%,
+  100% {
+    transform: translateX(-50%) translateY(0);
+  }
+
+  50% {
+    transform: translateX(-50%) translateY(5px);
+  }
+}
+
+@keyframes submitRain {
+  0% {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+
+  16%,
+  72% {
+    opacity: 0.72;
+  }
+
+  100% {
+    transform: translateY(48px);
+    opacity: 0;
+  }
+}
+
+@keyframes submitDoneLift {
+  0% {
+    transform: scale(0.98);
+  }
+
+  45% {
+    transform: scale(1.08);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+body.submit-dialog-open {
+  overflow: hidden;
+}
+
 .site-footer {
   display: flex;
   justify-content: center;
@@ -2194,6 +2588,51 @@ body.absence-dialog-open {
     font-size: 0.88rem;
   }
 
+  .submit-dialog {
+    padding: 18px;
+  }
+
+  .submit-dialog__panel {
+    width: min(360px, 100%);
+    min-height: 398px;
+    padding: 30px 22px 28px;
+    border-radius: 36px;
+  }
+
+  .submit-dialog__panel::before {
+    inset: 13px;
+    border-radius: 28px;
+  }
+
+  .submit-dialog__visual {
+    width: 150px;
+    height: 150px;
+    margin-bottom: 16px;
+  }
+
+  .submit-sun {
+    width: 66px;
+    height: 66px;
+  }
+
+  .submit-cloud {
+    top: 58px;
+    width: 104px;
+  }
+
+  .submit-raindrop {
+    top: 100px;
+  }
+
+  .submit-dialog__panel h2 {
+    font-size: clamp(1.56rem, 8vw, 2rem);
+  }
+
+  .submit-dialog__panel p:not(.section-kicker) {
+    width: min(280px, 100%);
+    font-size: 0.9rem;
+  }
+
   .site-footer p {
     width: min(100% - 36px, 1120px);
   }
@@ -2211,7 +2650,15 @@ body.absence-dialog-open {
   }
 
   .dress-dialog,
-  .dress-dialog__panel {
+  .dress-dialog__panel,
+  .submit-dialog,
+  .submit-dialog__panel {
     transition: none;
+  }
+
+  .submit-dialog *,
+  .submit-dialog *::before,
+  .submit-dialog *::after {
+    animation: none !important;
   }
 }

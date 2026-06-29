@@ -6,7 +6,8 @@ const DRINK_OPTIONS = [
   "Красное вино",
   "Белое вино",
   "Шампанское",
-  "Виски/коньяк",
+  "Виски",
+  "Коньяк",
   "Водка",
   "Не буду пить алкоголь",
 ];
@@ -110,14 +111,55 @@ function getOrCreateSheet_(spreadsheet, name) {
 }
 
 function ensureResponseHeaders_(sheet) {
-  const currentHeaders = sheet
-    .getRange(1, 1, 1, RESPONSE_HEADERS.length)
-    .getValues()[0];
+  const maxColumns = Math.max(sheet.getLastColumn(), RESPONSE_HEADERS.length);
+  const currentHeaders = sheet.getRange(1, 1, 1, maxColumns).getValues()[0].map(normalizeText_);
   const hasHeaders = RESPONSE_HEADERS.every((header, index) => currentHeaders[index] === header);
 
-  if (!hasHeaders) {
+  if (hasHeaders) return;
+
+  const lastRow = sheet.getLastRow();
+  const oldHeaderIndexes = createHeaderIndex_(currentHeaders);
+
+  if (lastRow <= 1 || !currentHeaders.some(Boolean)) {
     sheet.getRange(1, 1, 1, RESPONSE_HEADERS.length).setValues([RESPONSE_HEADERS]);
+    return;
   }
+
+  const rows = sheet.getRange(2, 1, lastRow - 1, maxColumns).getValues();
+  const migratedRows = rows.map((row) => migrateResponseRow_(row, oldHeaderIndexes));
+
+  sheet.getRange(1, 1, lastRow, maxColumns).clearContent();
+  sheet.getRange(1, 1, 1, RESPONSE_HEADERS.length).setValues([RESPONSE_HEADERS]);
+
+  if (migratedRows.length) {
+    sheet.getRange(2, 1, migratedRows.length, RESPONSE_HEADERS.length).setValues(migratedRows);
+  }
+}
+
+function createHeaderIndex_(headers) {
+  return headers.reduce((indexMap, header, index) => {
+    if (header && indexMap[header] == null) {
+      indexMap[header] = index;
+    }
+
+    return indexMap;
+  }, {});
+}
+
+function migrateResponseRow_(row, oldHeaderIndexes) {
+  return RESPONSE_HEADERS.map((header) => {
+    const directIndex = oldHeaderIndexes[header];
+
+    if (directIndex != null) {
+      return row[directIndex];
+    }
+
+    if ((header === "Виски" || header === "Коньяк") && oldHeaderIndexes["Виски/коньяк"] != null) {
+      return row[oldHeaderIndexes["Виски/коньяк"]];
+    }
+
+    return "";
+  });
 }
 
 function parsePayload_(event) {
@@ -174,14 +216,16 @@ function normalizeText_(value) {
 }
 
 function normalizeDrinks_(value) {
-  if (Array.isArray(value)) {
-    return value.map(normalizeText_).filter(Boolean);
-  }
+  const drinks = Array.isArray(value)
+    ? value.map(normalizeText_).filter(Boolean)
+    : String(value == null ? "" : value)
+      .split(",")
+      .map(normalizeText_)
+      .filter(Boolean);
 
-  return String(value == null ? "" : value)
-    .split(",")
-    .map(normalizeText_)
-    .filter(Boolean);
+  return Array.from(new Set(drinks.flatMap((drink) => (
+    drink === "Виски/коньяк" ? ["Виски", "Коньяк"] : [drink]
+  ))));
 }
 
 function buildResponseRow_(response) {

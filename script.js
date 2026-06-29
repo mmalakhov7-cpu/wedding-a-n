@@ -12,6 +12,10 @@ const absenceImage = document.querySelector("[data-absence-image]");
 const absenceKicker = document.querySelector("[data-absence-kicker]");
 const absenceTitle = document.querySelector("[data-absence-title]");
 const absenceMessage = document.querySelector("[data-absence-message]");
+const submitDialog = document.querySelector("[data-submit-dialog]");
+const submitDialogKicker = document.querySelector("[data-submit-kicker]");
+const submitDialogTitle = document.querySelector("[data-submit-title]");
+const submitDialogMessage = document.querySelector("[data-submit-message]");
 const runawayChoice = document.querySelector("[data-runaway-choice]");
 const copyCoordsButton = document.querySelector("[data-copy-coords]");
 const copyStatus = document.querySelector("[data-copy-status]");
@@ -28,9 +32,11 @@ const revealTargets = document.querySelectorAll(
 );
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const rsvpEndpoint =
-  "https://script.google.com/macros/s/AKfycbwXwHa8YU8WPpmUskrSheLXoSJnDwt9i3YLge7x3WedA2DaDMub75wFq3p9hHD4ch5YLg/exec";
+  "https://script.google.com/macros/s/AKfycbxQXs5gWmClyUVC5rxeX55C84ls0gaIIUHiNxeOLXCXV5_BAVRRZwaHY2A2mofiic-qcQ/exec";
 const guestStorageKey = "wedding-guest-v2";
 const legacyGuestStorageKeys = ["wedding-guest"];
+const submitDialogMinimumMs = 1300;
+const submitDialogDoneMs = 760;
 let runawayMoveStep = 0;
 let runawayClickAttempts = 0;
 const requiredRunawayClicks = 3;
@@ -311,6 +317,70 @@ async function submitRsvpResponse(response) {
   });
 }
 
+function wait(ms) {
+  return new Promise((resolve) => window.setTimeout(resolve, ms));
+}
+
+function setSubmitDialogCopy({ kicker, title, message }) {
+  if (submitDialogKicker) submitDialogKicker.textContent = kicker;
+  if (submitDialogTitle) submitDialogTitle.textContent = title;
+  if (submitDialogMessage) submitDialogMessage.textContent = message;
+}
+
+function openSubmitDialog(presence) {
+  if (!submitDialog) return;
+
+  const isAbsence = presence === "Не смогу";
+  submitDialog.classList.remove("is-happy", "is-sad", "is-done");
+  submitDialog.classList.add("is-open", isAbsence ? "is-sad" : "is-happy");
+  submitDialog.setAttribute("aria-hidden", "false");
+  document.body.classList.add("submit-dialog-open");
+
+  setSubmitDialogCopy(
+    isAbsence
+      ? {
+          kicker: "Понятно",
+          title: "Ну что ж",
+          message: "Мы сделали вид, что не осуждаем. Получилось не очень.",
+        }
+      : {
+          kicker: "Отличный выбор",
+          title: "Вот это настрой",
+          message: "Эй, вот это решение. Спойлер: вы не пожалеете.",
+        }
+  );
+}
+
+async function finishSubmitDialog(presence) {
+  if (!submitDialog) return;
+
+  const isAbsence = presence === "Не смогу";
+  submitDialog.classList.add("is-done");
+  setSubmitDialogCopy(
+    isAbsence
+      ? {
+          kicker: "Понятно",
+          title: "Так и запишем",
+          message: "Мы сделали вид, что не осуждаем. Получилось не очень.",
+        }
+      : {
+          kicker: "Ура, записали",
+          title: "Ответ отправлен",
+          message: "Спасибо! Организаторы уже увидят хорошую новость.",
+        }
+  );
+
+  await wait(submitDialogDoneMs);
+}
+
+function closeSubmitDialog() {
+  if (!submitDialog) return;
+
+  submitDialog.classList.remove("is-open", "is-happy", "is-sad", "is-done");
+  submitDialog.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("submit-dialog-open");
+}
+
 function setupScrollReveal() {
   revealTargets.forEach((element, index) => {
     element.classList.add("scroll-reveal");
@@ -514,12 +584,13 @@ document.querySelector("[data-rsvp-form]")?.addEventListener("submit", async (ev
 
   const formData = new FormData(form);
   const drinks = formData.getAll("drink");
+  const presence = formData.get("presence");
   const response = {
     name: guest.fullName,
     firstName: guest.firstName,
     lastName: guest.lastName,
     displayName: getGuestDisplayName(guest),
-    presence: formData.get("presence"),
+    presence,
     drinks,
     savedAt: new Date().toISOString(),
     source: "github-pages",
@@ -530,9 +601,11 @@ document.querySelector("[data-rsvp-form]")?.addEventListener("submit", async (ev
 
   if (submitButton) submitButton.disabled = true;
   if (formStatus) formStatus.textContent = "Отправляем ответ...";
+  openSubmitDialog(presence);
 
   try {
-    await submitRsvpResponse(response);
+    await Promise.all([submitRsvpResponse(response), wait(submitDialogMinimumMs)]);
+    await finishSubmitDialog(presence);
     if (formStatus) formStatus.textContent = "Спасибо! Ответ отправлен организаторам.";
     form.reset();
     resetRunawayChoice();
@@ -541,6 +614,7 @@ document.querySelector("[data-rsvp-form]")?.addEventListener("submit", async (ev
       formStatus.textContent = "Не получилось отправить. Ответ сохранён в этом браузере, попробуйте ещё раз.";
     }
   } finally {
+    closeSubmitDialog();
     if (submitButton) submitButton.disabled = false;
   }
 });
