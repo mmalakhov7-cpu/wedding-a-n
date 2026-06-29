@@ -21,6 +21,7 @@ const guestForm = document.querySelector("[data-guest-form]");
 const guestFirstNameInput = document.querySelector("[data-guest-first-name]");
 const guestLastNameInput = document.querySelector("[data-guest-last-name]");
 const guestStatus = document.querySelector("[data-guest-status]");
+const guestGreetingTarget = document.querySelector("[data-guest-greeting]");
 const guestNameTarget = document.querySelector("[data-guest-name]");
 const revealTargets = document.querySelectorAll(
   ".story-card, .rsvp-card, .schedule-panel, .place-card, .site-footer"
@@ -31,18 +32,32 @@ const legacyGuestStorageKeys = ["wedding-guest"];
 let runawayMoveStep = 0;
 let runawayClickAttempts = 0;
 const requiredRunawayClicks = 3;
+const maleNameExceptions = new Set([
+  "данила",
+  "добрыня",
+  "илья",
+  "кузьма",
+  "лука",
+  "микита",
+  "никита",
+  "савва",
+  "фома",
+  "юра",
+  "яша",
+]);
+const femaleNameExceptions = new Set(["любовь"]);
 const absenceScenes = [
   {
     image: "assets/family/sea-of-sorrow.jpg",
     alt: "Наташа грустит под дождем у моря",
-    kicker: "Море печали",
+    kicker: "Море в печали",
     title: "Вы хорошо подумали?",
     message: "Мне очень грустно и я верю, что это случайный промах.",
   },
   {
     image: "assets/family/sasha-absence-real.jpg",
     alt: "Саша грустит под дождем в горах",
-    kicker: "Горя печали",
+    kicker: "Горы в печали",
     title: "Вы точно уверены?",
     message: "Я все еще надеюсь, что это мисклик.",
   },
@@ -89,6 +104,16 @@ function getGuestDisplayName(guest) {
   return normalizeNamePart(guest?.firstName || guest?.displayName || "Гость");
 }
 
+function getGuestGreeting(guest) {
+  const firstName = getGuestDisplayName(guest).toLocaleLowerCase("ru-RU");
+
+  if (femaleNameExceptions.has(firstName)) return "Дорогая";
+  if (maleNameExceptions.has(firstName)) return "Дорогой";
+  if (/[ая]$/.test(firstName)) return "Дорогая";
+
+  return "Дорогой";
+}
+
 function readGuest() {
   try {
     const savedGuest = JSON.parse(localStorage.getItem(guestStorageKey));
@@ -126,8 +151,8 @@ function clearLegacyGuestData() {
 }
 
 function applyGuestName(guest) {
-  if (!guestNameTarget) return;
-  guestNameTarget.textContent = `${getGuestDisplayName(guest)}!`;
+  if (guestGreetingTarget) guestGreetingTarget.textContent = getGuestGreeting(guest);
+  if (guestNameTarget) guestNameTarget.textContent = `${getGuestDisplayName(guest)}!`;
 }
 
 function cleanUrlHash() {
